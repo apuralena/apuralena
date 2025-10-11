@@ -1,11 +1,19 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Hero from "@/components/Hero.astro";
+import Soon from "@/components/Soon.astro";
+import Video from "@/components/Video.astro";
+import Layout from "@/layouts/Layout.astro";
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title='A Pura Leña - Catering de Asado Argentino'
+  description='Disfruta del auténtico sabor del asado argentino con nuestro servicio de catering. Perfecto para eventos y celebraciones. ¡Reserva ahora!'
+>
+  <Video />
+  <main
+    class='absolute justify-center items-center top-0 left-0 w-full h-full flex flex-col text-center'
+  >
+    <Soon />
+    <!-- <Hero /> -->
+  </main>
 </Layout>
