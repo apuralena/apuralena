@@ -1,0 +1,14 @@
+---
+import { Image } from "astro:assets";
+import backgroundImg from "@/assets/background.jpg";
+---
+
+<div class='w-full relative'>
+  <Image
+    src={backgroundImg}
+    alt='Background image of a barbecue grill with flames'
+    class='w-full object-cover h-screen animate-fade object-center'
+    loading='eager'
+  />
+  <div class='absolute inset-0 bg-black opacity-40 pointer-events-none'></div>
+</div>
