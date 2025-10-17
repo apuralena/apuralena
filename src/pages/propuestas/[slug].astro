@@ -1,0 +1,51 @@
+---
+// src/pages/propuestas/[slug].astro
+import Layout from "@/layouts/Layout.astro";
+import type { SanityDocument } from "@sanity/client";
+import { loadQuery } from "src/sanity/schemaTypes/lib/load-query";
+
+export async function getStaticPaths() {
+  const { data: proposals } = await loadQuery<SanityDocument[]>({
+    query: `*[_type == "cateringProposal"]{ slug }`,
+  });
+
+  console.log(
+    "🔍 Rutas generadas:",
+    proposals?.map((p) => p.slug?.current) || []
+  );
+
+  // En desarrollo, esto se regenera con cada petición gracias a Vite HMR
+  return (
+    proposals?.map(({ slug }) => ({
+      params: { slug: slug?.current || "" },
+    })) || []
+  );
+}
+
+const { slug } = Astro.params;
+
+const { data: cateringProposal } = await loadQuery<{
+  title: string;
+  body: any[];
+}>({
+  query: `*[_type == "cateringProposal" && slug.current == $slug][0]`,
+  params: { slug: slug || "" },
+});
+
+// Verifica si se encontró el documento
+if (!cateringProposal) {
+  console.error("❌ No se encontró la propuesta con slug:", slug);
+  return Astro.redirect("/404");
+}
+---
+
+<Layout>
+  <main class='with-header-spacing'>
+    <article>
+      <h1>{cateringProposal.title}</h1>
+      <div>
+        <!-- Aquí irá el contenido del body cuando lo tengas estructurado -->
+      </div>
+    </article>
+  </main>
+</Layout>

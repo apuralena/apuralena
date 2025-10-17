@@ -1,4 +1,5 @@
 ---
+import Background from "@/components/Background.astro";
 import Hero from "@/components/Hero.astro";
 import Soon from "@/components/Soon.astro";
 import Video from "@/components/Video.astro";
@@ -9,11 +10,12 @@ import Layout from "@/layouts/Layout.astro";
   title='A Pura Leña - Catering de Asado Argentino'
   description='Disfruta del auténtico sabor del asado argentino con nuestro servicio de catering. Perfecto para eventos y celebraciones. ¡Reserva ahora!'
 >
-  <Video />
+  <!-- <Video /> -->
+  <Background />
   <main
-    class='absolute justify-center items-center top-0 left-0 w-full h-full flex flex-col text-center'
+    class='absolute inset-0 flex flex-col items-center justify-center text-center'
   >
-    <Soon />
-    <!-- <Hero /> -->
+    <!-- <Soon /> -->
+    <Hero />
   </main>
 </Layout>
