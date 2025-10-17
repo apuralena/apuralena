@@ -1,6 +1,30 @@
 @import "tailwindcss";
 @import "tailwindcss-animated";
 
+@theme {
+  /* Colores principales del fuego */
+  --color-primary: #FF4D00;
+  --color-primary-dark: #3F1E08;
+  --color-primary-light: #FF6B35;
+  
+  /* Colores de acento */
+  --color-accent: #FF8C61;
+  --color-accent-gold: #D4A574;
+  
+  /* Fondos */
+  --color-background: #0A0908;
+  --color-surface: #1C1614;
+  
+  /* Textos */
+  --color-text-primary: #F5F5F5;
+  --color-text-secondary: #C7C7C7;
+  --color-text-muted: #8A8A8A;
+  
+  /* Degradados */
+  --gradient-fire: linear-gradient(to top, #3F1E08, #FF4D00);
+  --gradient-fire-hover: linear-gradient(to top, #2A1405, #FF6B35);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -8,9 +32,9 @@
 }
 
 :root {
-  --primary-color: #000000;
-  --secondary-color: #000000;
-  --bg-color: #000000;
+  --primary-color: var(--color-primary);
+  --secondary-color: var(--color-primary-light);
+  --bg-color: var(--color-background);
 }
 
 @font-face {
@@ -22,15 +46,71 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
-body {
+body {   
+  margin: 0;
+  width: 100%;
+  height: 100%;  
+  background-color: var(--bg-color);
   font-family: system-ui; 
   min-height: 100vh;
-  background-color: var(--bg-color);
   display: flex;
   flex-direction: column;
-  color: #ffffff;
+  color: var(--color-text-primary);
   line-height: 1.6;
-  overflow-x: hidden;  
+  overflow-x: hidden;
+}
+
+/* Clase para páginas que necesitan espacio para el header fixed */
+main.with-header-spacing {
+  padding-top: 5rem;
+}
+
+/* Centrar y limitar ancho del contenido principal */
+main {
+  width: 100%;
+  max-width: 64rem; /* max-w-5xl en Tailwind */
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  text-align: center; /* Centrar todo el texto */
+}
+
+
+@media (min-width: 768px) {
+  main {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+
+
+header{
+  position: fixed;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  width: 100%;
+  background: transparent;
+  padding: 1rem 2rem;
+}
+
+#header-nav {
+  animation: blur linear both;
+  animation-timeline: scroll();
+  animation-range: cover 0px 200px;  
+}
+
+@keyframes blur {
+  to {
+    back-shadow:
+      0px 5px 50px -5px hsla(0, 0%, 100%, 0.1),
+      0px 0px 0 1px hsla(0, 0%, 100%, 0.1);
+    backdrop-filter: blur(10px);
+    background: rgb(0, 0, 0, 0.3);
+  }
 }
 
 .CTA{
@@ -43,7 +123,6 @@ body {
   font-weight: bold;
   transition: background-color 0.3s ease;
 }
-
 
 h1{
   font-family: 'Inter Variable', sans-serif;
@@ -76,4 +155,3 @@ p {
 li{
   font-size: 0.875rem; 
 }
-
